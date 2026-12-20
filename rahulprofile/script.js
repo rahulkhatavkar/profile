@@ -14,34 +14,6 @@ const observer = new IntersectionObserver(
 
 revealElements.forEach((el) => observer.observe(el));
 
-const requestForm = document.querySelector('#access-request-form');
-const requestStatus = document.querySelector('#request-status');
-
-requestForm?.addEventListener('submit', async (event) => {
-  event.preventDefault();
-  const submitButton = requestForm.querySelector('button[type="submit"]');
-  const formData = new FormData(requestForm);
-  submitButton.disabled = true;
-  requestStatus.textContent = 'Sending your request...';
-
-  try {
-    const response = await fetch('/api/access-requests', {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify(Object.fromEntries(formData))
-    });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || 'Could not send your request.');
-
-    requestForm.reset();
-    requestStatus.textContent = 'Request sent. I’ll review it and contact you if approved.';
-  } catch (error) {
-    requestStatus.textContent = error instanceof Error ? error.message : 'Could not send your request.';
-  } finally {
-    submitButton.disabled = false;
-  }
-});
-
 const unlockForm = document.querySelector('#contact-unlock-form');
 const unlockStatus = document.querySelector('#unlock-status');
 const privateDetails = document.querySelector('#private-contact-details');
