@@ -190,24 +190,51 @@
           <h2>Contact</h2>
         </div>
         <p>Let’s connect if you need experienced support leadership, stakeholder coordination, or CPI-driven process improvements in your operations.</p>
-        <div class="contact-grid">
-          <div>
-            <p class="contact-label">Email</p>
-            <a href="mailto:rahul.khatavkar@gmail.com">rahul.khatavkar@gmail.com</a>
+        <div class="contact-access-grid">
+          <div class="access-column">
+            <h3>Request contact access</h3>
+            <p>Send a request with your details. I’ll review it and decide whether to share an access code.</p>
+            <form id="access-request-form">
+              <label class="form-field">
+                <span>Your name</span>
+                <input name="name" type="text" autocomplete="name" maxlength="100" required />
+              </label>
+              <label class="form-field">
+                <span>Your email</span>
+                <input name="email" type="email" autocomplete="email" maxlength="254" required />
+              </label>
+              <label class="form-field">
+                <span>Message (optional)</span>
+                <textarea name="message" rows="3" maxlength="1000"></textarea>
+              </label>
+              <label class="form-trap" aria-hidden="true">
+                Leave this field blank
+                <input name="website" type="text" tabindex="-1" autocomplete="off" />
+              </label>
+              <button class="button" type="submit">Send access request</button>
+              <p class="form-status" id="request-status" role="status" aria-live="polite"></p>
+            </form>
           </div>
-          <div>
-            <p class="contact-label">Phone</p>
-            <a href="tel:+919423506853">+91 94235 06853</a>
+          <div class="access-column">
+            <h3>Have an access code?</h3>
+            <p>Enter the private code I sent you to view my email and phone number.</p>
+            <form id="contact-unlock-form">
+              <label class="form-field">
+                <span>Access code</span>
+                <input name="code" type="password" autocomplete="off" required />
+              </label>
+              <button class="button button-secondary" type="submit">View contact details</button>
+              <p class="form-status" id="unlock-status" role="status" aria-live="polite"></p>
+            </form>
+            <div class="private-contact-details" id="private-contact-details" hidden></div>
           </div>
+        </div>
+        <div class="public-linkedin">
           <div>
             <p class="contact-label">LinkedIn</p>
             <a href="https://in.linkedin.com/in/rahulkhatavkar" target="_blank" rel="noopener">in.linkedin.com/in/rahulkhatavkar</a>
           </div>
         </div>
-      </section>
-    </main>
-
-    <footer class="footer reveal">
       <p>© 2026 Rahul Khatavkar · Built for clarity, speed, and strong first impressions.</p>
     </footer>
   </div>
